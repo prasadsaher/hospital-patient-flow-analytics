@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 1",
+	"properties": {
+		"content": {
+			"query": "Create MASTER Key ENCRYPTION by PASSWORD ='Modak09021992#';\n\n-- CREATE A SCOPE\nCREATE DATABASE SCOPED CREDENTIAL storage_credential\nWith IDENTITY = 'Managed Identity';\n\n-- DeFINING DATA SOURCE\nCREATE EXTERNAL DATA SOURCE gold_data_source\nwith(\n    TYPE= HADOOP,\n    LOCATION ='abfss://gold@storagehospitalanalytics.dfs.core.windows.net/',\n    CREDENTIAL = storage_credential\n);\n\n-- DEFINE FORMAT \nCREATE EXTERNAL FILE FORMAT ParquetFileFormat\nWITH(\n    FORMAT_TYPE = PARQUET\n);\n\n--CREATE TABLE --\n-- Dimentiones\n-- PATIENT\nCREATE EXTERNAL TABLE dbo.dim_patient(\n    patient_id VARCHAR(50),\n    gender VARCHAR(10),\n    age INT,\n    effective_from DATETIME2,\n    surrogate_key BIGINT,\n    effective_to DATETIME2,\n    is_current BIT\n)\nwITH (\n    DATA_SOURCE = gold_data_source,\n    LOCATION = '/dim_patient/',\n    FILE_FORMAT = ParquetFileFormat\n);\n\n-- Department\nCREATE EXTERNAL TABLE dbo.dim_department(\n    department NVARCHAR(250),\n    hospital_id INT,\n    surrogate_key BIGINT\n)\nwITH (\n    DATA_SOURCE = gold_data_source,\n    LOCATION = '/dim_department/',\n    FILE_FORMAT = ParquetFileFormat\n);\n\n-- FACT TABLE\nCREATE EXTERNAL TABLE dbo.fact_patient_flow(\n    fact_id BIGINT,\n    patient_sk BIGINT,\n    department_sk BIGINT,\n    admission_time DATETIME2,\n    discharge_time DATETIME2,\n    admission_date DATE,\n    lenght_of_stat_hours FLOAT,\n    is_currently_admitted BIT,\n    bed_id INT,\n    event_ingestion_time DATETIME2\n)\nwITH (\n    DATA_SOURCE = gold_data_source,\n    LOCATION = '/fact_patient/',\n    FILE_FORMAT = ParquetFileFormat\n);\n\nSELECT * from fact_patient_flow\n",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "hospitalsqlpool",
+				"poolName": "hospitalsqlpool"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
