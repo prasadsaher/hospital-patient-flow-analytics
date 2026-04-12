@@ -1,0 +1,20 @@
+{
+	"name": "DBHospitalVault",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405616929390857.17.azuredatabricks.net",
+			"accessToken": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "HospitalVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "databricks-datafactory-connection"
+			},
+			"existingClusterId": "0410-174214-ucl1jjx7"
+		}
+	}
+}

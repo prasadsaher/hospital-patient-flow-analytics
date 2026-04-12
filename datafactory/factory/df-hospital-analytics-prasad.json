@@ -1,0 +1,9 @@
+{
+	"name": "df-hospital-analytics-prasad",
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ca253e18-39c8-4746-ae14-7f5d08e11b5f",
+		"tenantId": "43c13725-1972-4e7d-a126-536dc41b951e"
+	}
+}
